@@ -6,14 +6,15 @@ import { ShelterCard } from "@/components/shelters/ShelterCard";
 import { LinkButton } from "@/components/ui/LinkButton";
 import { listAnimals } from "@/services/animals";
 import { listShelters } from "@/services/shelters";
+import { getSettings } from "@/services/settings";
 
 export const revalidate = 60; // atualiza o conteúdo a cada 60 segundos
 
 export default async function Home() {
-  const [animals, shelters] = await Promise.all([listAnimals(3), listShelters()]);
+  const [animals, shelters, settings] = await Promise.all([listAnimals(3), listShelters(), getSettings()]);
   return (
     <>
-      <Hero />
+      <Hero settings={settings} />
       <HowItWorks />
       <section className="bg-white/60 py-16">
         <div className="mx-auto max-w-6xl px-4">

@@ -1,7 +1,12 @@
 import Link from "next/link";
 import { siteConfig } from "@/config/site";
-export function Footer() {
-  const { instagram, facebook } = siteConfig.social;
+import type { SiteSettings } from "@/services/settings";
+
+export function Footer({ settings }: { settings: SiteSettings }) {
+  const email = settings.contact_email || siteConfig.contactEmail;
+  const instagram = settings.instagram || siteConfig.social.instagram;
+  const facebook = settings.facebook || siteConfig.social.facebook;
+  const zap = (settings.whatsapp || siteConfig.whatsapp).replace(/\D/g, "");
   return (
     <footer className="bg-noite text-creme">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:grid-cols-3">
@@ -10,7 +15,8 @@ export function Footer() {
           <Link href="/doe">Quero ajudar</Link><Link href="/historias">Histórias</Link><Link href="/sobre">Sobre o projeto</Link><Link href="/contato">Contato</Link>
         </nav>
         <div className="flex flex-col gap-2 text-sm">
-          {siteConfig.contactEmail && <a href={`mailto:${siteConfig.contactEmail}`}>{siteConfig.contactEmail}</a>}
+          {email && <a href={`mailto:${email}`}>{email}</a>}
+          {zap && <a href={`https://wa.me/${zap}`} rel="noopener noreferrer">WhatsApp</a>}
           {instagram && <a href={instagram} rel="noopener noreferrer">Instagram</a>}
           {facebook && <a href={facebook} rel="noopener noreferrer">Facebook</a>}
         </div>
